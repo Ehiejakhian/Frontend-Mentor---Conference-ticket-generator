@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Conference ticket generator</title>
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+  <!-- bg -->
+  <img src="./assets/images/background-desktop.png" alt="desktop-bg" class="desktop bg"/>
+  <img src="./assets/images/background-mobile.png" alt="mobile-bg" class="mobile bg"/>
+
+  <!-- Line pattern -->
+  <img src="./assets/images/pattern-lines.svg" alt="pattern-lines" class="pattern-lines">
+
+  <!-- Top squiggly pattern -->
+  <img src="./assets/images/pattern-squiggly-line-top.svg" alt="pattern-squiggly-line-top" class="squiggly-top">
+
+  <!-- Bottom squiggly pattern -->
+  <!-- <img src="./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg" alt="pattern-squiggly-line-bottom-mobile-tablet" class="squiggly-bottom mobile">
+  <img src="./assets/images/pattern-squiggly-line-bottom-desktop.svg" alt="pattern-squiggly-line-bottom-desktop" class="squiggly-bottom desktop"> -->
+
+  <header>
+    <img src="./assets/images/logo-full.svg" alt="logo">
+  </header>
+  <main>
+    <h1>Your Journey to Coding Conf 2025 Starts Here!</h1>
+    <h3>Secure your spot at next year's biggest coding conference.</h3>
+    
+    <form>
+      <div class="file">
+        <label for="input-file">Upload Avatar</label>
+        <label for="input-file" class="file__box">
+          <img src="./assets/images/icon-upload.svg" alt="icon-upload" class="file__box__icon" height="60" width="60"/>
+          <span class="file__box__span">Drag and drop or click to upload</span>
+        </label>
+        <input type="file" name="input-file" id="input-file">
+        <span class="error__message__file"><span class="info-icon">i</span><span>Upload your photo (JPG or PNG, max size: 500KB).</span></span>
+      </div>
+      <div class="name">
+        <label for="input-name">Full Name</label>
+        <input type="text" name="input-name" id="input-name">
+        <span class="error__message__name"></span>
+      </div>
+      <div class="email">
+        <label for="input-email">Email Address</label>
+        <input type="email" id="input-email" name="input-email">
+        <span class="error__message__email"></span>
+      </div>
+      <div class="git">
+        <label for="input-git">GitHub Username</label>
+        <input type="text" name="input-git" id="input-git">
+        <span class="error__message__git"></span>
+      </div>
+      <input type="submit" value="Generate My Ticket">
+    </form>
+  </main>
+
+
+  
+  <article>
+    <h1>Congrats, <span class="full__name"><span>Jonathan</span> <span>Kristof</span></span>! Your ticket is ready.</h1>
+    <h3>
+      We've emailed your ticket to <span class="email__address">jonathan@gmail.com</span> and will send updates in the run up to the event.
+    </h3>
+
+    <div class="ticket">
+      <img src="./assets/images/pattern-ticket.svg" alt="pattern-ticket"/>
+      <div class="ticket__content">
+        <div class="ticket__content__top">
+          <img src="./assets/images/logo-mark.svg" alt="" class="logo">
+          <span class="logo__text">Coding Conf</span>
+          <p>Jan 31,  2025 / Austin, TX</p>
+        </div>
+        <div class="ticket__content__bottom">
+          <!-- ./assets/images/image-avatar.jpg -->
+          <img src="" alt="image-avatar" class="avatar">
+          <span class="full__name__ticket">Jonathan Kristof</span>
+          <p><img src="./assets/images/icon-github.svg" alt="icon-github" class="git"><span class="git__ticket">@jonathankristof0101</span></p>
+        </div>
+        <div class="ticket__content__id">#01609</div>
+      </div>
+    </div>
+  </article>
+  
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+    Coded by <a href="https://ehiejakhian.githuh.io/">Ehi Ejakhian</a>.
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>
