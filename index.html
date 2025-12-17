@@ -19,6 +19,8 @@
   <!-- Top squiggly pattern -->
   <img src="./assets/images/pattern-squiggly-line-top.svg" alt="pattern-squiggly-line-top" class="squiggly-top">
 
+  <!-- Circle pattern -->
+  <img src="./assets/images/pattern-circle.svg" alt="pattern-circles" class="pattern-circles">
   <!-- Bottom squiggly pattern -->
   <!-- <img src="./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg" alt="pattern-squiggly-line-bottom-mobile-tablet" class="squiggly-bottom mobile">
   <img src="./assets/images/pattern-squiggly-line-bottom-desktop.svg" alt="pattern-squiggly-line-bottom-desktop" class="squiggly-bottom desktop"> -->
@@ -33,11 +35,11 @@
     <form>
       <div class="file">
         <label for="input-file">Upload Avatar</label>
-        <label for="input-file" class="file__box">
+        <label for="input-file" class="file__box" id="dropzone">
           <img src="./assets/images/icon-upload.svg" alt="icon-upload" class="file__box__icon" height="60" width="60"/>
           <span class="file__box__span">Drag and drop or click to upload</span>
+          <input type="file" name="input-file" id="input-file">
         </label>
-        <input type="file" name="input-file" id="input-file">
         <span class="error__message__file"><span class="info-icon">i</span><span>Upload your photo (JPG or PNG, max size: 500KB).</span></span>
       </div>
       <div class="name">
@@ -77,9 +79,11 @@
         </div>
         <div class="ticket__content__bottom">
           <!-- ./assets/images/image-avatar.jpg -->
-          <img src="" alt="image-avatar" class="avatar">
-          <span class="full__name__ticket">Jonathan Kristof</span>
-          <p><img src="./assets/images/icon-github.svg" alt="icon-github" class="git"><span class="git__ticket">@jonathankristof0101</span></p>
+          <img src="./assets/images/image-avatar.jpg" alt="image-avatar" class="avatar">
+           <div>
+             <span class="full__name__ticket">Jonathan Kristof</span>
+             <p><img src="./assets/images/icon-github.svg" alt="icon-github" class="git"><span class="git__ticket">@jonathankristof0101</span></p>
+           </div>
         </div>
         <div class="ticket__content__id">#01609</div>
       </div>

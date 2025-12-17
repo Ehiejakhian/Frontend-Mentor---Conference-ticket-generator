@@ -23,12 +23,56 @@ let nameState = false;
 let emailState = false;
 let gitState = false;
 
+let clearBtn;
+let changeBtn;
+
+
+
+/* Drag and Drop Functionality Sourced from MDN(https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop)*/
+
+let dropZone = document.getElementById('dropzone');
+
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  checkInput(e.dataTransfer.files[0], 'file');
+});
+window.addEventListener("drop", (e) => {
+  if ([...e.dataTransfer.items].some((item) => item.kind === "file")) {
+    e.preventDefault();
+  }
+});
+dropZone.addEventListener("dragover", (e) => {
+  const fileItems = [...e.dataTransfer.items].filter(
+    (item) => item.kind === "file",
+  );
+  if (fileItems.length > 0) {
+    e.preventDefault();
+    if (fileItems.some((item) => item.type.startsWith("image/"))) {
+      e.dataTransfer.dropEffect = "copy";
+    } else {
+      e.dataTransfer.dropEffect = "none";
+    }
+  }
+});
+
+window.addEventListener("dragover", (e) => {
+  const fileItems = [...e.dataTransfer.items].filter(
+    (item) => item.kind === "file",
+  );
+  if (fileItems.length > 0) {
+    e.preventDefault();
+    if (!dropZone.contains(e.target)) {
+      e.dataTransfer.dropEffect = "none";
+    }
+  }
+});
+
+
+
+/* Now the normal event listeners */
 
 upload.addEventListener('change', (e)=> {
-  console.log(e.target.files)
-  checkInput(e.target.files[0],'file');
-})
-upload.addEventListener('drop', (e)=> {
   console.log(e.target.files)
   checkInput(e.target.files[0],'file');
 })
@@ -142,6 +186,8 @@ function displayFileUpload(input) {
     <span class="changeImage">Change image</span>
   `;
   fileBoxSpan.classList.add('uploaded')
+  clearBtn = document.querySelector(".removeImage");
+  changeBtn = document.querySelector(".changeImage");
 }
 
 function isValidEmail(email) {
@@ -179,6 +225,7 @@ let ticketImage = article.querySelector('.avatar')
 
 function startTicketStuff() {
   main.style.display = 'none';
+  article.style.display = 'block';
   let nameArray = iname.value.split(' ')
   fullName.innerHTML = (()=> {
     let text =``;
@@ -203,4 +250,36 @@ function startTicketStuff() {
     return usr
   })()
 
+  // Generate a random ticket ID
+  let ticketId = Math.floor(Math.random() * 100000).toString().padStart(5, '0');
+  document.querySelector('.ticket__content__id').textContent = '#' + ticketId;
 }
+
+/* File Upload Display Functionality */
+setInterval(() => {
+  clearBtn = document.querySelector(".removeImage");
+  changeBtn = document.querySelector(".changeImage");
+  // const clearBtn = document.querySelector(".removeImage");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      console.log("Clear button clicked");
+      URL.revokeObjectURL(fileBoxIcon.src);
+      fileBoxIcon.src = "./assets/images/icon-upload.svg";
+      fileBoxSpan.innerHTML = "Drag and drop or click to upload";
+      fileBoxSpan.classList.remove("uploaded");
+      upload.value = "";
+      fileState = false;
+      errorMessage('remove', 'file')
+    });
+  }
+  
+  
+  // const changeBtn = document.querySelector(".changeImage");
+  if (changeBtn) {
+    changeBtn.addEventListener("click", () => {
+      upload.click();
+    });
+  }
+  /* End of File Upload Display Functionality */
+}, 100);

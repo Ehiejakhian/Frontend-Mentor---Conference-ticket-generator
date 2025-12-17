@@ -53,6 +53,12 @@ body .squiggly-bottom {
   left: 0;
   z-index: -5;
 }
+body .pattern-circles {
+  position: fixed;
+  top: 50%;
+  right: 20dvw;
+  z-index: -5;
+}
 body img.desktop {
   display: none;
 }
@@ -94,7 +100,9 @@ main h3 {
   margin: 2rem;
 }
 main form {
+  max-width: 530px;
   padding: 30px;
+  margin: 0 auto;
   display: flex;
   justify-content: normal;
   align-items: normal;
@@ -175,6 +183,7 @@ main form [type=submit] {
   align-items: center;
   flex-flow: column;
   gap: 20px;
+  z-index: 1;
 }
 .file .file__box img {
   background: rgba(135, 132, 164, 0.4);
@@ -194,6 +203,9 @@ main form [type=submit] {
   gap: 15px;
 }
 .file .file__box span.uploaded > * {
+  border: 2px solid;
+  z-index: 10;
+  cursor: text;
   background: rgba(135, 132, 164, 0.4);
   padding: 10px;
   border-radius: 5px;
@@ -208,6 +220,7 @@ main form [type=submit] {
 article {
   padding: 0 10%;
   max-width: 900px;
+  display: none;
 }
 article h1 {
   text-align: center;
@@ -229,7 +242,8 @@ article h3 .email__address {
   color: var(--orange-700);
 }
 article .ticket {
-  width: 100%;
+  margin: 0 auto;
+  max-width: 500px;
   backdrop-filter: blur(5px);
   position: relative;
 }
@@ -265,15 +279,21 @@ article .ticket__content__top p {
 article .ticket__content__bottom {
   width: 100%;
   margin-top: auto;
-  display: grid;
-  grid-template-columns: 70px 1fr;
-  gap: 5px 10px;
-  grid-auto-flow: dense;
+  display: flex;
+  justify-content: normal;
+  align-items: center;
+  flex-flow: row;
+  gap: 15px;
 }
 article .ticket__content__bottom img {
-  grid-column: 1/2;
-  grid-row: 1/-1;
-  width: 100%;
+  width: 70px;
+}
+article .ticket__content__bottom > div {
+  display: flex;
+  justify-content: normal;
+  align-items: normal;
+  flex-flow: column;
+  gap: 5px;
 }
 article .ticket__content__bottom .full__name__ticket {
   font-size: 1.5rem;
@@ -281,7 +301,6 @@ article .ticket__content__bottom .full__name__ticket {
 }
 article .ticket__content__bottom p {
   font-size: 16px;
-  grid-column: 2/-1;
   color: var(--neutral-300);
   display: flex;
   justify-content: normal;
@@ -296,9 +315,8 @@ article .ticket__content__id {
   position: absolute;
   right: 0;
   top: 50%;
-  bottom: 50%;
   font-size: 1.5rem;
-  transform: rotate(90deg);
+  transform: translateY(-50%) rotate(90deg);
   color: var(--neutral-300);
 }
 
