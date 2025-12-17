@@ -1,17 +1,18 @@
-@use './mixins' as *;
+@use "./mixins" as *;
 
-*, *::before, *::after {
-  font-family: 'inconsolata';
+*,
+*::before,
+*::after {
+  font-family: "inconsolata";
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-
 body {
   font-size: $font-size;
   color: #fff;
-  @include df(center, center,column, 0);
+  @include df(center, center, column, 0);
   .bg {
     height: 100dvh;
     width: 100dvw;
@@ -83,8 +84,8 @@ main {
     max-width: 530px;
     padding: 30px;
     margin: 0 auto;
-    @include df(normal, normal,column, 25px);
-    >div {
+    @include df(normal, normal, column, 25px);
+    > div {
       @include df(normal, normal, column, 15px);
       label {
         display: block;
@@ -95,7 +96,7 @@ main {
         display: block;
         width: 100%;
         padding: 15px;
-        background-color: rgba(75, 72, 106,.2);
+        background-color: rgba(75, 72, 106, 0.2);
         backdrop-filter: blur(2px);
         border: 1px solid var(--neutral-500);
         border-radius: 10px;
@@ -108,7 +109,7 @@ main {
           border: 1px solid var(--orange-700);
         }
       }
-      & [class*=error__message__] {
+      & [class*="error__message__"] {
         font-size: 13px;
         @include df(normal, center, row, 10px);
 
@@ -126,7 +127,7 @@ main {
         }
       }
     }
-    & [type=submit] {
+    & [type="submit"] {
       background-color: var(--orange-700);
       color: var(--neutral-900);
       font-weight: 800;
@@ -136,23 +137,21 @@ main {
       text-align: center;
     }
   }
-  
 }
 
 .file {
-
   .file__box {
     border: 2px dashed var(--neutral-700);
     border-radius: 20px;
     padding: 25px;
-    background-color: rgba(75, 72, 106,.2);
+    background-color: rgba(75, 72, 106, 0.2);
     cursor: pointer;
     backdrop-filter: blur(2px);
     @include df(center, center, column, 20px);
     z-index: 1;
 
     img {
-      background: rgba(135, 132, 164,.4);
+      background: rgba(135, 132, 164, 0.4);
       border-radius: 10px;
       border: 2px solid var(--neutral-700);
       object-fit: contain;
@@ -163,11 +162,11 @@ main {
 
       &.uploaded {
         @include df(center, center, row, 15px);
-        >* {
+        > * {
           border: 2px solid;
           z-index: 10;
           cursor: text;
-          background: rgba(135, 132, 164,.4);
+          background: rgba(135, 132, 164, 0.4);
           padding: 10px;
           border-radius: 5px;
         }
@@ -191,8 +190,8 @@ article {
     margin: 2rem;
     font-size: clamp(2.5rem, 5dvw, 3.5rem);
     .full__name {
-      >* {
-        background-image: linear-gradient(to right,var(--orange-700), white);
+      > * {
+        background-image: linear-gradient(to right, var(--orange-700), white);
         background-clip: text;
         color: transparent;
       }
@@ -207,14 +206,14 @@ article {
       color: var(--orange-700);
     }
   }
-  
+
   .ticket {
     margin: 0 auto;
-    max-width: 500px; 
+    max-width: 500px;
     backdrop-filter: blur(5px);
     position: relative;
 
-    >img {
+    > img {
       width: 100%;
     }
 
@@ -232,7 +231,7 @@ article {
         gap: 5px 10px;
         .logo__text {
           font-size: 2rem;
-          font-weight:700;
+          font-weight: 700;
         }
         p {
           font-size: 16px;
@@ -247,17 +246,17 @@ article {
         img {
           width: 70px;
         }
-        >div {
+        > div {
           @include df(normal, normal, column, 5px);
         }
         .full__name__ticket {
           font-size: 1.5rem;
-          font-weight:700;
+          font-weight: 700;
         }
         p {
           font-size: 16px;
           color: var(--neutral-300);
-          @include df(normal, center, row,5px);
+          @include df(normal, center, row, 5px);
           img {
             width: auto;
           }
@@ -276,6 +275,11 @@ article {
   }
 }
 
-
-  
-.attribution { margin-top: 100px;font-size: 11px; text-align: center; a { color: hsl(228, 45%, 44%); }}
+.attribution {
+  margin-top: 100px;
+  font-size: 11px;
+  text-align: center;
+  a {
+    color: hsl(228, 45%, 44%);
+  }
+}

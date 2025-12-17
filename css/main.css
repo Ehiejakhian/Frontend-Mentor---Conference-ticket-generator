@@ -12,7 +12,9 @@
   font-family: "inconsolata";
   src: url("../assets/fonts/Inconsolata-VariableFont_wdth,wght.ttf");
 }
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   font-family: "inconsolata";
   margin: 0;
   padding: 0;
